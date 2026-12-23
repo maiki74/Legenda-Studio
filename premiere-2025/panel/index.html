@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><title>Legenda Studio CEP</title><meta charset="UTF-8"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script src="startup.js"></script></head>
+<body>
+  <div id="startupNotice" style="position:fixed;z-index:99999;top:0;left:0;right:0;padding:16px;background:#25232d;color:white;font:14px Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere">Legenda Studio — loading…</div>
+  <div id="header">
+    <div class="brandline"><div class="mark">CC</div><div class="brandtext"><h1>Legenda Studio</h1><span id="version"></span></div><span class="gpu-pill">CAPTIONS</span></div>
+    <details id="connectionDetails"><summary>Motor e Premiere</summary>
+      <div class="connectionline"><span id="connectionStatus">Motor desconectado</span><button id="connect" variant="secondary">Conectar</button></div>
+      <div class="connectionline"><span id="hostStatus">Verificando Premiere</span><button id="checkPremiere" variant="secondary">Verificar</button></div>
+    </details>
+  </div>
+  <div id="navigation">
+    <button id="navTranscribe" variant="secondary">Transcrever</button>
+    <button id="navStyle" variant="primary">Estilo</button>
+    <button id="navReview" variant="secondary">Revisar</button>
+  </div>
+  <div id="viewport">
+    <div id="pageTranscribe" class="page">
+      <div class="pagehead"><h2>Transcrever clipe</h2><p>Selecione o clipe com voz na timeline.</p></div>
+      <div class="sourcecard"><span class="eyebrow">CLIPE SELECIONADO</span><p id="sourceName">Nenhum clipe carregado</p><p id="sourceMeta" class="hint">A seleção é lida ao gerar legendas.</p><button id="capture" variant="secondary" size="s">Atualizar seleção</button></div>
+      <div class="field"><label>Idioma falado</label><select id="language"><option>Português</option><option>Detectar idioma</option></select></div>
+      <div class="field"><label>Palavras por legenda</label><div class="stepper"><button id="countLess" variant="secondary">−</button><input step="any" id="count" type="number" value="12"><button id="countMore" variant="secondary">+</button><span class="hint">1 to 12</span></div></div>
+      <label class="checkrow"><input type="checkbox" id="translateEnabled"><span>Também traduzir</span></label>
+      <div id="translationOptions" class="translationbox" style="display:none"><div class="field"><label>Idioma da tradução</label><select id="targetLanguage" placeholder="Connect the engine"></select></div><p class="hint">Você pode revisar a tradução e restaurar o original.</p></div>
+      <div class="field"><label>Nomes e termos específicos <span class="opcional">opcional</span></label><input step="any" id="vocabulary" placeholder="Nomes, marcas, termos técnicos"></div>
+      <div class="sessionline"><button id="loadSession" variant="secondary" size="s">Abrir sessão</button><button id="saveCompanion" variant="secondary">Salvar motor local</button></div>
+    </div>
+<div id="pageStyle" class="page" style="display:none">
+  <div class="studio-tabs subnav">
+    <button id="styleText" variant="primary">Estilo</button>
+    <button id="styleMotion" variant="secondary">Animação</button>
+    <button id="styleLook" variant="secondary">Ajustes</button>
+  </div>
+  <div id="stylePanelText">
+    <div class="studio-section-label">PALAVRAS POR LEGENDA</div>
+    <div class="word-choices" id="wordChoices">
+      <button data-words="auto" class="chosen">Auto</button><button data-words="1">1</button>
+      <button data-words="2">2</button><button data-words="3">3</button><button data-words="4">4</button>
+    </div>
+    <div class="filter-row" id="styleFilters">
+      <button data-filter="all" class="chosen">Todos</button><button data-filter="outline">Contorno</button>
+      <button data-filter="3d">3D</button><button data-filter="clean">Limpos</button>
+    </div>
+    <select id="preset" aria-label="Estilo" class="sr-only">
+      <option>Hormozi</option><option>Impacto</option><option>Gamer</option><option>Hype</option>
+      <option>Caixa</option><option>Rosa</option><option>Vídeo branco</option><option>Vídeo amarelo</option>
+      <option>Beast</option><option>Itálico</option><option>TikTok</option><option>3D</option>
+    </select>
+    <div id="presetCards" class="preset-cards" aria-label="Estilos de legenda"></div>
+    <button id="regroup" variant="secondary" class="wide">Aplicar limite de palavras</button>
+  </div>
+  <div id="stylePanelMotion" style="display:none">
+    <div class="studio-section-label">MOVIMENTO</div>
+    <div class="field"><label>Entrada</label><select id="entry"><option>Pop</option><option>Fade</option><option>Deslizar</option><option>Nenhuma</option></select></div>
+    <div class="field"><label>Saída</label><select id="exit"><option>Pop out</option><option>Fade</option><option>Deslizar</option><option>Nenhuma</option></select></div>
+    <div id="popOutOptions" class="field" style="display:none"><label>Intensidade do Pop out</label><input id="popOutIntensity" type="number" value="35" min="0" max="100"></div>
+    <div class="field"><label>Duração da animação (ms)</label><input id="animationMs" type="number" value="180"></div>
+  </div>
+  <div id="stylePanelLook" style="display:none">
+    <div class="studio-section-label">APARÊNCIA</div>
+    <div class="field"><label>Limite personalizado de palavras</label><div class="word-tools">
+      <button id="styleCountLess" title="Diminuir limite">−</button>
+      <input id="styleCount" type="number" value="12" min="1" max="12" aria-label="Limite de palavras">
+      <button id="styleCountMore" title="Aumentar limite">+</button><span class="hint">até 12</span>
+    </div></div>
+    <div id="previewStage"><img id="previewImage" alt="Prévia da legenda"><p id="previewPlaceholder">SALVE</p><span class="previewlabel">PRÉVIA</span></div>
+    <button id="preview" variant="secondary" class="wide">Atualizar prévia</button>
+    <div class="field"><label>Fonte instalada</label><select id="font"></select></div>
+    <div class="field"><label>Tamanho</label><input id="fontSize" type="number" value="72"></div>
+    <label class="checkrow"><input type="checkbox" id="uppercase"><span>Caixa alta</span></label>
+    <div class="field"><label>Posição vertical (%)</label><input id="y" type="number" value="80"></div>
+    <div class="field"><label>Cor do texto</label><div id="textPalette" class="color-palette"></div><div id="textColorSample" class="color-sample"></div><input id="color" value="#FFE65C"></div>
+    <div class="field"><label>Cor do contorno</label><div id="strokePalette" class="color-palette"></div><div id="strokeColorSample" class="color-sample"></div><input id="strokeColor" value="#11121B"></div>
+    <div class="field"><label>Espessura do contorno</label><input id="stroke" type="number" value="5"></div>
+    <label class="checkrow"><input type="checkbox" id="box"><span>Fundo escuro</span></label>
+    <label class="checkrow"><input type="checkbox" id="glowEnabled"><span>Brilho</span></label>
+    <div id="bloomOptions" class="field" style="display:none"><label>Intensidade do brilho</label><input id="bloom" type="number" value="40"></div>
+    <div class="field"><label>Duração da legenda</label><select id="timingMode"><option>Até o fim da fala</option><option>Personalizada</option></select></div>
+    <div id="customDurationOptions" style="display:none"><div class="field"><label>Tempo mínimo (s)</label><input id="minDuration" type="text" value="0"></div><label class="checkrow"><input type="checkbox" id="holdUntilNext"><span>Manter até a próxima</span></label></div>
+    <div class="sessionline"><button id="saveStyle" variant="secondary">Salvar estilo</button><button id="loadStyle" variant="secondary">Carregar estilo</button></div>
+    <div class="field"><label>Saída na timeline</label><select id="renderMode"><option>Rápido · Alpha</option><option>Compatível · ProRes 4444</option></select><label class="checkrow"><input type="checkbox" id="autoTimeline" checked><span>Atualizar automaticamente</span></label></div>
+  </div>
+</div>
+
+    <div id="pageReview" class="page" style="display:none">
+      <div class="pagehead"><h2>Texto e sincronização</h2><p id="reviewSummary">Transcreva um clipe para começar.</p></div>
+      <div class="subnav"><button id="reviewText" variant="primary" size="s">Texto</button><button id="reviewTiming" variant="secondary" size="s">Tempo</button></div>
+      <div id="reviewPanelText">
+        <div id="emptyReview" class="empty"><p>Suas legendas aparecerão aqui.</p><button id="goTranscribe" variant="secondary">Ir para transcrição</button></div>
+        <div id="cueEditor" style="display:none">
+          <div class="cuepager"><button id="previousCue" variant="secondary" size="s">Anterior</button><span id="cuePosition">1 of 1</span><button id="nextCue" variant="secondary" size="s">Próxima</button></div>
+          <div class="field"><label>Texto da legenda</label><textarea id="cueText" placeholder="Editar legenda"></textarea></div>
+          <div class="field" id="cueColorField"><label>Cor da legenda</label><select id="cueColor"><option value="">Padrão do estilo</option><option value="white">Branco</option><option value="yellow">Amarelo</option></select></div>
+          <div class="timingfields"><div class="field"><label>Início (s)</label><input step="any" id="cueStart" type="number"></div><div class="field"><label>Fim (s)</label><input step="any" id="cueEnd" type="number"></div></div>
+          <div class="buttonpair"><button id="cueEarlier" variant="secondary" size="s">−1 frame</button><button id="cueLater" variant="secondary" size="s">+1 frame</button></div>
+          <div id="cueList"></div>
+          <div class="buttonpair"><button id="restoreOriginal" variant="secondary" size="s">Restaurar original</button></div>
+          <button id="translate" variant="secondary" class="wide">Traduzir texto revisado</button>
+        </div>
+      </div>
+      <div id="reviewPanelTiming" style="display:none">
+        <div class="timingcard"><span class="eyebrow">MOVER TODAS AS LEGENDAS</span><div class="field"><label>Deslocamento global em milissegundos</label><input step="any" id="offsetMs" type="number" value="0"></div><p class="hint">Valores negativos adiantam. Positivos atrasam.</p><div class="buttonpair"><button id="earlierFrame" variant="secondary">−1 frame</button><button id="laterFrame" variant="secondary">+1 frame</button></div><p id="timingInfo" class="timingreadout">No offset.</p><button id="resetOffset" variant="secondary" size="s">Zerar deslocamento</button></div>
+        <p class="hint">Para ajustar uma legenda, use Início e Fim na aba Texto.</p>
+      </div>
+      <div class="sessionline"><button id="saveSession" variant="secondary" size="s">Salvar sessão</button></div>
+    </div>
+  </div>
+  <div id="footer">
+    <div id="selectionSummary"><div class="summary-chip"><small>ESTILO</small><strong id="selectedPresetLabel">Hormozi</strong></div><div class="summary-chip"><small>ANIMAÇÃO</small><strong id="selectedAnimationLabel">Nenhuma</strong></div></div>
+    <progress id="progress" max="100" value="0"></progress><p id="status" role="status">Selecione um clipe para começar.</p>
+    <div class="footer-actions"><button id="backToTranscribe" variant="secondary">Transcrever</button><button id="primaryAction" variant="cta" class="wide">Gerar legendas</button></div>
+    <button id="secondaryAction" variant="secondary" class="wide" style="display:none">Revisar texto e tempo</button>
+  </div>
+  <script src="adapter.js"></script><script src="main.js"></script>
+</body>
+</html>
