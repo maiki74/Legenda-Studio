@@ -1,5 +1,11 @@
 # Legenda Studio — English edition
 
+## Premiere Pro 2025 para Windows
+
+A instalação específica para 2025 está em [premiere-2025](premiere-2025/README.md).
+Baixe o repositório em **Code > Download ZIP**, extraia-o e execute
+**premiere-2025/Install-2025.cmd** com o Premiere fechado.
+
 Caption plugin for **Adobe Premiere Pro 2026 on Windows**, packaged as a signed
 CEP/ZXP extension with a local transcription and rendering engine.
 

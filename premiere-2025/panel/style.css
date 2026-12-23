@@ -1,0 +1,94 @@
+/* css · style.css · Legenda Studio panel redesign · Windows · Premiere UXP */
+html { height: 100%; }
+body { height: 100%; margin: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; background: #17181d; color: #f2f1f7; font-family: Arial, sans-serif; font-size: 13px; }
+h1 { font-size: 18px; margin: 0; font-weight: bold; }
+h2 { font-size: 18px; margin: 0 0 6px; }
+p { margin: 0; line-height: 1.45; }
+#header { padding: 12px 14px 8px; border-bottom: 1px solid #303139; flex-shrink: 0; }
+.brandline { display: flex; align-items: center; }
+.mark { width: 30px; height: 30px; border-radius: 8px; background: #b9a4ff; color: #211735; font-weight: bold; font-size: 23px; text-align: center; margin-right: 9px; }
+.brandtext { flex: 1; min-width: 0; }
+#version { color: #9995a7; font-size: 10px; }
+.gpu-pill { color: #b8e3ba; font-size: 9px; background: #253329; padding: 5px 6px; border-radius: 5px; }
+.connectionline { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+#connectionStatus { color: #aaa6b6; font-size: 11px; flex: 1; margin-right: 8px; }
+#navigation { display: flex; padding: 9px 10px; border-bottom: 1px solid #303139; flex-shrink: 0; }
+#navigation button { flex: 1; min-width: 0; margin-right: 5px; }
+#navigation button:last-child { margin-right: 0; }
+#viewport { flex: 1; min-height: 0; overflow-y: scroll; overflow-x: hidden; padding: 16px 14px; }
+.page { width: 100%; }
+.pagehead { margin-bottom: 16px; }
+.pagehead p { font-size: 12px; color: #aaa7b5; }
+.sourcecard, .timingcard { border: 1px solid #3a3746; border-radius: 9px; padding: 13px; background: #22212a; margin-bottom: 16px; }
+.eyebrow { display: block; color: #b6a4e5; font-size: 10px; font-weight: bold; margin-bottom: 9px; }
+#sourceName { font-weight: bold; font-size: 13px; margin-bottom: 5px; word-break: break-all; }
+#sourceMeta { margin-bottom: 10px; }
+.field { display: flex; flex-direction: column; margin-bottom: 15px; min-width: 0; }
+label { font-size: 12px; color: #d0cbdc; margin-bottom: 6px; }
+select, input, textarea { width: 100%; min-width: 0; }
+input { height: 34px; }
+textarea { height: 90px; }
+.checkrow { display: block; margin: 7px 0 15px; }
+button { flex-shrink: 0; }
+button.wide { width: 100%; }
+.hint { color: #aaa6b5; font-size: 11px; margin-top: 6px; }
+.optional { font-size: 10px; color: #888493; }
+.stepper { display: flex; align-items: center; }
+.stepper button { width: 38px; min-width: 38px; }
+.stepper input { width: 65px; margin: 0 7px; }
+.stepper .hint { margin-left: 10px; margin-top: 0; }
+.translationbox { border-left: 2px solid #a78bdc; padding-left: 12px; margin: 5px 0 16px; }
+.word-count-card { padding: 12px; margin-bottom: 16px; background: #22212a; border: 1px solid #3a3746; border-radius: 8px; }
+.word-count-card .field { margin-bottom: 9px; }
+.subnav { display: flex; margin: 15px 0; padding-bottom: 10px; border-bottom: 1px solid #34313d; }
+.subnav button { flex: 1; min-width: 0; margin-right: 6px; }
+.subnav button:last-child { margin-right: 0; }
+#previewStage { height: 145px; position: relative; display: flex; align-items: center; justify-content: center; background: #0b0e15; border: 1px solid #383943; border-radius: 8px; overflow: hidden; margin-bottom: 9px; }
+#previewImage { display: none; max-width: 100%; max-height: 100%; }
+#previewPlaceholder { color: #ffe65c; font-size: 23px; font-weight: bold; text-align: center; line-height: 1.2; }
+.previewlabel { position: absolute; bottom: 8px; left: 9px; color: #6c7082; font-size: 9px; }
+.swatches { display: flex; flex-wrap: wrap; margin-bottom: 7px; }
+.swatches button { margin: 0 4px 5px 0; }
+.color-palette { display: flex; flex-wrap: wrap; margin: 5px 0; }
+.color-chip { width: 25px; height: 25px; margin: 0 5px 5px 0; border: 1px solid #777; border-radius: 4px; cursor: pointer; }
+.color-chip.chosen { border: 3px solid #b794ff; }
+.color-sample { height: 12px; border: 1px solid #777; border-radius: 3px; margin: 0 0 7px; }
+.sessionline { display: flex; flex-wrap: wrap; padding-top: 14px; margin-top: 15px; border-top: 1px solid #34313d; }
+.sessionline button { margin: 0 7px 5px 0; }
+.cuepager { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; }
+#cuePosition { color: #c2bad2; font-size: 12px; margin: 0 8px; }
+.timingfields, .buttonpair { display: flex; }
+.timingfields > .field { flex: 1; min-width: 0; margin-right: 10px; }
+.timingfields > .field:last-child { margin-right: 0; }
+.buttonpair { margin-bottom: 12px; }
+.buttonpair button { flex: 1; min-width: 0; margin-right: 7px; }
+.buttonpair button:last-child { margin-right: 0; }
+#cueList { margin: 12px 0; max-height: 150px; overflow-y: auto; }
+.cue-row { display: flex; align-items: center; padding: 10px 7px; margin-bottom: 3px; border: 1px solid #303039; border-radius: 5px; background: #1d1d24; }
+.cue-row.active { background: #342b45; border-color: #8d73b5; }
+.cue-time { color: #aaa1ba; font-size: 10px; width: 47px; flex-shrink: 0; }
+.cue-words { font-size: 12px; color: #ded9e8; flex: 1; }
+.more-cues { padding: 8px 0; color: #aaa6b5; font-size: 10px; }
+.timingreadout { font-size: 12px; color: #cab3f1; margin: 12px 0; }
+.empty { padding: 18px 0; color: #aaa6b5; }
+.empty button { margin-top: 13px; }
+#footer { padding: 10px 14px 12px; flex-shrink: 0; background: #202027; border-top: 1px solid #3c3748; }
+progress { width: 100%; height: 4px; }
+#status { margin: 7px 0 10px; color: #d2c5e8; font-size: 11px; line-height: 1.35; max-height: 62px; overflow-y: auto; }
+#status.error { color: #ffc2b3; }
+#secondaryAction { margin-top: 7px; }
+
+/* Native CEP controls, no Spectrum runtime dependency. */
+* { box-sizing:border-box; }
+button,input,select,textarea { font:inherit;color:inherit; }
+button { min-height:34px;padding:7px 12px;border:1px solid #706a7c;border-radius:7px;background:#302d3a;cursor:pointer; }
+button[variant=primary],button[variant=cta] { background:#1671de;border-color:#1671de; }
+button:hover:not(:disabled) { filter:brightness(1.15); }
+button:disabled { opacity:.5;cursor:default; }
+input:not([type=checkbox]),select,textarea { background:#121218;border:1px solid #595462;border-radius:5px;min-height:35px;padding:7px 9px; }
+textarea { resize:vertical; }
+select option { background:#22212a; }
+.checkrow { display:flex;align-items:center;gap:8px;cursor:pointer; }
+.checkrow input { width:16px;height:16px;margin:0;accent-color:#a98bfb; }
+input:focus,select:focus,textarea:focus,button:focus-visible { outline:2px solid #b9a4ff;outline-offset:2px; }
+::-webkit-scrollbar { width:9px; } ::-webkit-scrollbar-thumb { background:#56515f;border-radius:8px; }
