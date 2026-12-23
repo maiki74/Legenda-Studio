@@ -16,7 +16,7 @@
       lane=lane.catch(function(){}).then(function(){return new Promise(function(release){
         var settled=false;
         var timer=setTimeout(function(){settled=true;reject(new Error('Premiere is still running this action. The channel waits for its response before sending another command.'));},60000);
-        var code='LegendaStudioCEP.dispatch('+quote(method)+','+quote(JSON.stringify(payload===undefined?null:payload))+')';
+        var code='$.global.LegendaStudioCEP.dispatch('+quote(method)+','+quote(JSON.stringify(payload===undefined?null:payload))+')';
         try {
           adobe.evalScript(code,function(reply){
             clearTimeout(timer);
@@ -77,14 +77,15 @@
   async function checkHost(){
     var appType=await hostEval('typeof app');
     if(appType!=='object')throw new Error('Premiere scripting is unavailable.');
-    var type=await hostEval('typeof LegendaStudioCEP');
-    if(type!=='object'){
+    var type=await hostEval('typeof $.global.LegendaStudioCEP');
+    var result=type==='object' ? await call('ping') : null;
+    if(!result || result.version!=='0.4.0' || result.revision!==2){
       var file=path.join(root,'host.jsx').replace(/\\/g,'/');
-      type=await hostEval('(function(){try{$.evalFile(new File('+quote(file)+'));return typeof LegendaStudioCEP;}catch(e){return "ERROR: "+e.toString()+" line "+e.line;}})()');
+      type=await hostEval('(function(){try{$.evalFile(new File('+quote(file)+'));return typeof $.global.LegendaStudioCEP;}catch(e){return "ERROR: "+e.toString()+" line "+e.line;}})()');
       if(type!=='object')throw new Error('Could not load the Premiere bridge. '+type);
+      result=await call('ping');
     }
-    var result=await call('ping');
-    if(!result || result.version!=='0.4.0')throw new Error('The Premiere bridge version does not match.');
+    if(!result || result.version!=='0.4.0' || result.revision!==2)throw new Error('The Premiere bridge version does not match.');
     return true;
   }
   function dialogResult(result){

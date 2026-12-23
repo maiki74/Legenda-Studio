@@ -28,11 +28,22 @@ vm.runInNewContext(fs.readFileSync(path.join(panel, 'adapter.js'), 'utf8'), {
 });
 (async () => {
   const bridge = window.LegendaRequire('./premiere.js');
-  assert.equal(vm.runInContext('typeof LegendaStudioCEP', host), 'undefined');
+  assert.equal(vm.runInContext('typeof $.global.LegendaStudioCEP', host), 'undefined');
   assert.equal(await bridge.checkHost(), true);
-  assert.equal(vm.runInContext('typeof LegendaStudioCEP', host), 'object');
+  assert.equal(vm.runInContext('typeof $.global.LegendaStudioCEP', host), 'object');
   assert.equal((await window.LegendaCEP.call('ping')).version, '0.4.0');
+  assert.equal((await window.LegendaCEP.call('ping')).revision, 2);
   await assert.rejects(bridge.captureSelection(), /Open a project and a sequence/);
+  host.app.project = {documentID:'project', activeSequence:{sequenceID:'sequence',
+    timebase:String(254016000000 / 24), getSettings:()=>({videoFrameWidth:1920,videoFrameHeight:1080}),
+    getSelection:()=>[{projectItem:{getMediaPath:()=> 'C:\\Media\\Fala.mp4'},
+      inPoint:{seconds:1},outPoint:{seconds:3},start:{seconds:4},end:{seconds:6}}]}};
+  const selection = await bridge.captureSelection();
+  assert.equal(selection.name, 'Fala.mp4');
+  assert.equal(selection.fps, 24);
+  host.LegendaStudioCEP = {dispatch:()=>'{"ok":true,"value":{"version":"0.4.0"}}'};
+  assert.equal(await bridge.checkHost(), true);
+  assert.equal((await window.LegendaCEP.call('ping')).revision, 2);
   const storage = window.LegendaRequire('uxp').storage.localFileSystem;
   assert.equal((await storage.getFileForOpening()).nativePath, 'C:\\test.json');
   assert.equal((await storage.getFileForSaving('test.json')).nativePath, 'C:\\saved.json');

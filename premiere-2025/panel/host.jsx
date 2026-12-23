@@ -54,7 +54,8 @@ var LegendaStudioCEP=(function(){
   function prepare(payload){
     var context=payload.context,result=payload.result,seq=validate(context),clips=result.clips,offset=result.timingOffsetSeconds || 0;
     if(!clips || !clips.length || clips.length>5000)fail('Invalid graphic count.');
-    var prefix=normal(clips[0].path).replace(/[^/]+$/,'');
+    var graphicPath=normal(clips[0].path);
+    var prefix=graphicPath.substring(0,graphicPath.lastIndexOf('/')+1);
     if(prefix.indexOf('/exports/render-cache/')<0)fail('Graphics must come from the local engine cache.');
     var previous=-1,missing=[],i,key,bin=captionBin(),sources=findSources(bin);
     for(i=0;i<clips.length;i++){
@@ -121,7 +122,7 @@ var LegendaStudioCEP=(function(){
     var result=items[0],settings=seq.getSettings(),fps=ticks/Number(seq.timebase);
     if(!finite(fps)||fps<10||fps>120)fail('Invalid sequence frame rate.');
     result.duration=result.end-result.start;result.width=Number(settings.videoFrameWidth || seq.frameSizeHorizontal);result.height=Number(settings.videoFrameHeight || seq.frameSizeVertical);result.fps=fps;
-    result.name=result.path.split(/[\\/]/).pop();result.projectId=projectId();result.sequenceId=String(seq.sequenceID);return result;
+    result.name=String(result.path).replace(/\\/g,'/').split('/').pop();result.projectId=projectId();result.sequenceId=String(seq.sequenceID);return result;
   }
   function dialog(method,payload){
     var file;if(method==='openJson')file=File.openDialog('Choose connection.json or a session','JSON:*.json',false);
@@ -130,7 +131,7 @@ var LegendaStudioCEP=(function(){
   }
   return {dispatch:function(method,payloadText){try{
     var payload=eval('('+payloadText+')'),value;
-    if(method==='ping')value={version:'0.4.0'};
+    if(method==='ping')value={version:'0.4.0',revision:2};
     else if(method==='capture')value=capture();else if(method==='prepare')value=prepare(payload);else if(method==='place')value=place(payload);else if(method==='commit')value=commit(payload);
     else if(method==='abort'){delete operations[payload.id];value=true;}
     else if(method==='openJson'||method==='saveJson'||method==='saveCompanion')value=dialog(method,payload);

@@ -64,3 +64,5 @@ O destino deve ainda não existir.
 
 O teste automatizado simula a ponte do host. A transcrição e a aplicação de
 legendas na timeline dependem de validação dentro do Premiere.
+Na versão 25.1, o carregamento do script corrigido e o teste `ping` foram
+verificados no Premiere. A seleção também foi consultada sem editar a timeline.
