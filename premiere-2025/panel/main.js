@@ -47,7 +47,8 @@ function status(message, fraction, error=false) {
 }
 function updateActions() {
   $("primaryAction").textContent = !state.connected ? "Conectar motor" :
-    !state.cues.length || state.page === "transcribe" ? "Gerar legendas" : "Aplicar na timeline";
+    state.page === "style" ? "Gerar legendas" :
+    state.page === "transcribe" || !state.cues.length ? "Transcrever seleção" : "Aplicar na timeline";
   $("backToTranscribe").style.display=state.page==="style" ? "" : "none";
   $("selectionSummary").style.display=state.page==="style" ? "flex" : "none";
   $("regroup").style.display=state.cues.length ? "" : "none";
@@ -377,9 +378,13 @@ async function checkPremiere() {
   try {
     await bridge.checkHost();
     $("hostStatus").textContent=english("Premiere scripting ready");
+    await window.LegendaCEP.recordHostStatus(true,"ready");
   } catch (error) {
     $("hostStatus").textContent=english("Premiere scripting unavailable");
-    status("O Premiere não respondeu ao teste. Salve o trabalho e reinicie o aplicativo.",undefined,true);
+    const message=error.message || String(error);
+    $("hostStatus").title=message;
+    status("Falha na comunicação com o Premiere. "+english(message),undefined,true);
+    await window.LegendaCEP.recordHostStatus(false,message);
   }
 }
 async function backupSession(prefix) {
@@ -517,7 +522,10 @@ $("wordChoices").addEventListener("click",event=>{
 });
 onClick("primaryAction",async()=>{
   if (!state.connected) { await connect(); return; }
-  if (state.page==="transcribe" || !state.cues.length) await transcribe();
+  if (state.page==="style") {
+    if (!state.cues.length) await transcribe();
+    if (state.cues.length) { setPage("style"); await applyToTimeline(); }
+  } else if (state.page==="transcribe" || !state.cues.length) await transcribe();
   else await applyToTimeline();
 });
 onClick("translate",translateCues); onClick("restoreOriginal",restoreOriginal); onClick("regroup",regroup); onClick("preview",updatePreview);

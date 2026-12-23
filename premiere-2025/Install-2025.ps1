@@ -15,7 +15,7 @@ function Copy-DirectoryContents([string]$Source, [string]$Destination) {
     }
 }
 function Test-Panel([string]$Folder) {
-    foreach ($name in @('CSXS\manifest.xml','index.html','adapter.js','host.jsx','main.js','motor-local.zip')) {
+    foreach ($name in @('CSXS\manifest.xml','index.html','adapter.js','bootstrap.jsx','host.jsx','main.js','motor-local.zip')) {
         if (-not (Test-Path -LiteralPath (Join-Path $Folder $name) -PathType Leaf)) { throw "Panel file missing: $name" }
     }
     [xml]$manifest = Get-Content -LiteralPath (Join-Path $Folder 'CSXS\manifest.xml') -Raw

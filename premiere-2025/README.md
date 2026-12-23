@@ -44,12 +44,14 @@ Os cartões mostram exemplos visuais dos estilos. A prévia em **Ajustes**
 usa o motor de renderização e mostra o resultado com a fonte instalada.
 
 O painel mostra separadamente o estado do motor e o da comunicação com o
-Premiere. **Check Premiere** testa o acesso ao scripting e carrega o script
+Premiere. **Verificar** testa o acesso ao scripting e carrega o script
 do painel sob demanda. Se o Premiere não responder, salve o trabalho e
 reinicie o aplicativo. Caso a falha continue, verifique a instalação e as
 atualizações disponíveis do Premiere antes de tentar transcrever.
+O último teste fica em `%LOCALAPPDATA%\Legenda Studio\Diagnostics\premiere-bridge.json`.
 
-Selecione um clipe direto com voz na timeline e clique em **Transcribe selection**.
+Selecione um clipe direto com voz na timeline, escolha o estilo e clique em
+**Gerar legendas**. Para revisar o texto antes de aplicar, use **Transcrever**.
 Clipes aninhados e alterações de velocidade exigem exportação prévia do áudio.
 Consulte **companion/README.md** para os detalhes de estilo e saída.
 

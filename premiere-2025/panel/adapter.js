@@ -80,8 +80,8 @@
     var type=await hostEval('typeof LegendaStudioCEP');
     if(type!=='object'){
       var file=path.join(root,'host.jsx').replace(/\\/g,'/');
-      type=await hostEval('$.evalFile(new File('+quote(file)+')); typeof LegendaStudioCEP');
-      if(type!=='object')throw new Error('Could not load the Premiere bridge.');
+      type=await hostEval('(function(){try{$.evalFile(new File('+quote(file)+'));return typeof LegendaStudioCEP;}catch(e){return "ERROR: "+e.toString()+" line "+e.line;}})()');
+      if(type!=='object')throw new Error('Could not load the Premiere bridge. '+type);
     }
     var result=await call('ping');
     if(!result || result.version!=='0.4.0')throw new Error('The Premiere bridge version does not match.');
@@ -133,7 +133,16 @@
     try {return await nodeFs.promises.readFile(file,'utf8');}
     catch(error){if(error.code==='ENOENT')return null;throw error;}
   }
-  window.LegendaCEP={call:call,readDefaultConnection:readDefaultConnection,ensureEngine:ensureEngine};
+  async function recordHostStatus(ready,message){
+    try {
+      var folder=path.join(process.env.LOCALAPPDATA || '', 'Legenda Studio','Diagnostics');
+      await nodeFs.promises.mkdir(folder,{recursive:true});
+      await nodeFs.promises.writeFile(path.join(folder,'premiere-bridge.json'),JSON.stringify({
+        time:new Date().toISOString(),ready:ready,message:String(message || '').slice(0,1000)
+      },null,2),'utf8');
+    } catch(_){}
+  }
+  window.LegendaCEP={call:call,readDefaultConnection:readDefaultConnection,ensureEngine:ensureEngine,recordHostStatus:recordHostStatus};
   document.getElementById('saveCompanion').addEventListener('click',async function(){
     try {
       var destination=saveFile('motor-local.zip','zip');

@@ -6,7 +6,7 @@ const panel = path.resolve(__dirname, '..', 'panel');
 const host = { app: { project: {} }, File: function (file) { this.file = file; } };
 host.$ = { global: host, evalFile: file => vm.runInContext(fs.readFileSync(file.file, 'utf8'), host) };
 vm.createContext(host);
-vm.runInContext(fs.readFileSync(path.join(panel, 'host.jsx'), 'utf8'), host);
+vm.runInContext(fs.readFileSync(path.join(panel, 'bootstrap.jsx'), 'utf8'), host);
 let fail = false;
 const window = {
   require,
@@ -28,7 +28,9 @@ vm.runInNewContext(fs.readFileSync(path.join(panel, 'adapter.js'), 'utf8'), {
 });
 (async () => {
   const bridge = window.LegendaRequire('./premiere.js');
+  assert.equal(vm.runInContext('typeof LegendaStudioCEP', host), 'undefined');
   assert.equal(await bridge.checkHost(), true);
+  assert.equal(vm.runInContext('typeof LegendaStudioCEP', host), 'object');
   assert.equal((await window.LegendaCEP.call('ping')).version, '0.4.0');
   await assert.rejects(bridge.captureSelection(), /Open a project and a sequence/);
   const storage = window.LegendaRequire('uxp').storage.localFileSystem;
