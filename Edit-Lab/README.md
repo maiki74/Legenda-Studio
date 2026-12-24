@@ -1,8 +1,10 @@
-# Edit Lab 1.0.20 para Premiere no Windows
+# Edit Lab 1.0.21 para Premiere no Windows
 
-Baixe `EditLab-Setup-1.0.20.exe`, salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
+Baixe [EditLab-Setup-1.0.21.exe](https://github.com/maiki74/Legenda-Studio/raw/refs/heads/main/Edit-Lab/EditLab-Setup-1.0.21.exe), salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
 
-A versão 1.0.20 usa Parakeet PT-BR por padrão para transcrição em português. Os tempos das palavras são gerados pelo próprio modelo. Outros idiomas e a detecção automática continuam usando Whisper. O modelo PT-BR é [uma adaptação de Parakeet](https://huggingface.co/alefiury/parakeet-tdt-v3-ptBR-30s-onnx), licenciada sob CC BY 4.0.
+A versão 1.0.21 reaproveita transcrições e análises de voz em português, acelera a detecção de silêncio e a geração de LUTs e limita a leitura de áudio aninhado ao trecho de sincronização. O cache local pode incluir texto transcrito e ocupa até 32 MiB em `%LOCALAPPDATA%\EditLab\cache\speech-v1`. A preparação do motor inclui o [alinhador de português](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese).
+
+O Edit Lab usa Parakeet PT-BR por padrão para transcrição em português. Os tempos das palavras são gerados pelo próprio modelo. Outros idiomas e a detecção automática continuam usando Whisper. O modelo PT-BR é [uma adaptação de Parakeet](https://huggingface.co/alefiury/parakeet-tdt-v3-ptBR-30s-onnx), licenciada sob CC BY 4.0.
 
 Se o motor ainda não estiver preparado, mantenha marcada a opção de preparação. Ela abre o PowerShell para instalar as dependências e baixar os modelos. É necessário Python 3.11 ou uv e FFmpeg. Aguarde a conclusão antes de abrir o Premiere.
 
