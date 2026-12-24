@@ -1,6 +1,6 @@
-# Edit Lab 1.0.11 para Premiere no Windows
+# Edit Lab 1.0.12 para Premiere no Windows
 
-Baixe `EditLab-Setup-1.0.11.exe`, salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
+Baixe `EditLab-Setup-1.0.12.exe`, salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
 
 Se o motor ainda não estiver preparado, mantenha marcada a opção de preparação. Ela abre o PowerShell para instalar as dependências e baixar os modelos. É necessário Python 3.11 ou uv e FFmpeg. Aguarde a conclusão antes de abrir o Premiere.
 
