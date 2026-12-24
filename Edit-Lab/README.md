@@ -1,6 +1,6 @@
-# Edit Lab 1.0.17 para Premiere no Windows
+# Edit Lab 1.0.18 para Premiere no Windows
 
-Baixe `EditLab-Setup-1.0.17.exe`, salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
+Baixe `EditLab-Setup-1.0.18.exe`, salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
 
 Se o motor ainda não estiver preparado, mantenha marcada a opção de preparação. Ela abre o PowerShell para instalar as dependências e baixar os modelos. É necessário Python 3.11 ou uv e FFmpeg. Aguarde a conclusão antes de abrir o Premiere.
 
@@ -11,6 +11,8 @@ Em **Captions > Estilo** ou **Ajustes**, use **Tempo na tela** para escolher dur
 Em **Editar texto e timing**, cada bloco tem os botões **− Tempo** e **+ Tempo**. Escolha o passo em segundos. Com **Mover blocos seguintes** ligado, encurtar adianta os seguintes e alongar desloca os que precisarem de espaço. A alteração fica no conjunto atual. Clique em **Atualizar legendas** para aplicar ao MOV.
 
 A pontuação fica desativada por padrão na saída. Ative **Manter pontuação nas legendas** em Estilo ou Ajustes para preservá-la. Para remover pontuação de um MOV existente, abra a legenda gerada e clique em **Atualizar legendas**.
+
+**Editar blocos** fica no topo do painel. Cada bloco tem controles de tempo e exclusão, com opção de desfazer. Novas legendas começam em branco. Ao editar uma legenda existente, escolher um estilo preserva a cor atual. Use **Usar cor do estilo** para aplicar a cor do estilo.
 
 Em **Idioma e transcrição**, escolha o idioma da fala e a sensibilidade. O modo sensível é o padrão e ajuda com gritos e falas curtas. Se uma fala ainda sumir, tente **Sem filtro de silêncio** e revise a transcrição.
 
