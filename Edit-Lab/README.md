@@ -1,6 +1,8 @@
-# Edit Lab 1.0.18 para Premiere no Windows
+# Edit Lab 1.0.19 para Premiere no Windows
 
-Baixe `EditLab-Setup-1.0.18.exe`, salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
+Baixe `EditLab-Setup-1.0.19.exe`, salve o projeto e feche o Premiere. Abra o instalador e clique em **Instalar**. A versão anterior do Edit Lab é preservada em `%LOCALAPPDATA%\EditLab\backups`.
+
+A versão 1.0.19 usa Parakeet PT-BR por padrão para transcrição em português. Os tempos das palavras são gerados pelo próprio modelo. Outros idiomas e a detecção automática continuam usando Whisper. O modelo PT-BR é [uma adaptação de Parakeet](https://huggingface.co/alefiury/parakeet-tdt-v3-ptBR-30s-onnx), licenciada sob CC BY 4.0.
 
 Se o motor ainda não estiver preparado, mantenha marcada a opção de preparação. Ela abre o PowerShell para instalar as dependências e baixar os modelos. É necessário Python 3.11 ou uv e FFmpeg. Aguarde a conclusão antes de abrir o Premiere.
 
